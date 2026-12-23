@@ -1,9 +1,11 @@
 # @trefalke/design
 
-The one place Trefalke's look is decided. Two apps consume it:
+The one place Trefalke's look is decided. One app consumes it:
 
 - trefalke.com (`jesperkc/trefalke.com`)
-- the bag builder (`jesperkc/bike-frame-bag-configurator`), served at `/bags/builder/`
+
+The bag builder (`jesperkc/bike-frame-bag-configurator`, served at `/bags/builder/`)
+does not yet: it keeps its own fonts and tokens, so copy changes there by hand.
 
 | File | What it is |
 | --- | --- |
@@ -11,7 +13,7 @@ The one place Trefalke's look is decided. Two apps consume it:
 | `fonts.css` | The `@font-face` rules. Urls are relative, so the app's bundler hashes them. |
 | `fonts/` | The woff2 files. |
 | `index.css` | Imports both of the above. |
-| `DESIGN.md` | The design system document. Agents in either repo read this one. |
+| `DESIGN.md` | The design system document. Agents working on the design read this one. |
 
 ## Using it
 
@@ -25,7 +27,7 @@ To preload a font: `import url from '@trefalke/design/fonts/barlow_semicondensed
 ## Changing the design
 
 1. Edit the file here, commit, bump `version` in `package.json`, tag it and push the tag (`git tag v0.2.0 && git push origin main v0.2.0`).
-2. In each app: `npm run design:update` (installs the newest `v*` tag), then commit `package.json` and `package-lock.json` and deploy.
+2. In trefalke.com: `npm run design:update` (installs the newest `v*` tag), then commit `package.json` and `package-lock.json` and deploy.
 
-Apps pin a tag, so a change here never reaches a site until that site updates.
-Neither app may redeclare a value that lives here; alias it instead.
+The app pins a tag, so a change here never reaches the site until the site updates.
+It may not redeclare a value that lives here; it aliases it instead.
